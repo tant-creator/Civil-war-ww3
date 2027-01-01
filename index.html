@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>Civil War: WW3 — Global Strategy</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364d;--text:#e8eef7;--muted:#9aabc1;--cyan:#55c7d9;--gold:#e5b85c;--red:#e36d70;--green:#72c99b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b3450 0,var(--bg) 55%);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);background:#0b1220dd;position:sticky;top:0;z-index:3;backdrop-filter:blur(12px)}
+.brand{font-weight:850;letter-spacing:.08em}.brand span{color:var(--cyan)}.sub{font-size:11px;color:var(--muted);letter-spacing:.18em}
+button,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px 13px;cursor:pointer}button:hover{border-color:var(--cyan)}button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.stat,.panel,.mapwrap{background:linear-gradient(145deg,#152338,#101a2a);border:1px solid var(--line);border-radius:14px}.stat{padding:12px 15px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:22px}
+.mapwrap{padding:14px;min-height:510px;position:relative;overflow:hidden}.maphead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.maphead h2,.panel h2{font-size:15px;letter-spacing:.12em;margin:0}.maphead span{color:var(--muted);font-size:12px}
+.map{width:100%;height:430px;display:block;background:radial-gradient(ellipse at center,#1b3850 0,#0e1b2c 72%);border-radius:10px}
+.region{stroke:#6e879c;stroke-width:1.5;cursor:pointer;transition:.15s;opacity:.9}.region:hover{stroke:#fff;stroke-width:3;opacity:1}.region.selected{stroke:#fff;stroke-width:3;filter:drop-shadow(0 0 7px #55c7d9)}
+.maplabel{fill:#dbe8f4;font-size:12px;pointer-events:none;text-anchor:middle;font-weight:700}.oceanlabel{fill:#648099;font-size:11px;letter-spacing:3px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:10px 2px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.side{display:flex;flex-direction:column;gap:12px}.panel{padding:15px}.panel h2{margin-bottom:12px}.countrytitle{font-size:21px;font-weight:800}.muted{color:var(--muted)}.pill{font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:99px;color:var(--cyan)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{font-size:13px}.wide{width:100%;margin-top:8px}.feed{max-height:190px;overflow:auto;font-size:13px}.feed p{border-bottom:1px solid #26364d;padding:7px 0;margin:0}.feed time{color:var(--muted);font-size:11px}
+footer{max-width:1400px;margin:0 auto;padding:0 18px 20px;color:var(--muted);font-size:12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#20354b;border:1px solid var(--cyan);padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:5}.toast.show{opacity:1}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}.mapwrap{min-height:390px}.map{height:320px}header{padding:12px}.side{display:grid;grid-template-columns:1fr 1fr}.side .panel:last-child{grid-column:1/-1}}
+@media(max-width:520px){.side{display:flex}.maphead{align-items:flex-start;flex-direction:column}.map{height:260px}.stats{gap:7px}.stat{padding:9px}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">CIVIL WAR <span>WW3</span></div><div class="sub">GLOBAL STRATEGY SIMULATOR</div></div><div style="display:flex;gap:8px;align-items:center"><span class="pill">SCENARIO 2027</span><button id="reset">Restart</button></div></header>
+<main>
+<section class="stats" aria-label="National resources">
+<div class="stat"><small>TURN</small><strong id="turn">01</strong></div><div class="stat"><small>TREASURY</small><strong id="money">120</strong></div><div class="stat"><small>STABILITY</small><strong id="stability">78%</strong></div><div class="stat"><small>READINESS</small><strong id="readiness">55%</strong></div><div class="stat"><small>INFLUENCE</small><strong id="influence">35</strong></div>
+</section>
+<section class="mapwrap"><div class="maphead"><h2>WORLD SITUATION MAP</h2><span>SELECT A REGION TO INSPECT</span></div>
+<svg class="map" viewBox="0 0 900 440" role="img" aria-label="Schematic interactive world map">
+<text x="160" y="215" class="oceanlabel">PACIFIC</text><text x="455" y="220" class="oceanlabel">ATLANTIC</text><text x="755" y="215" class="oceanlabel">PACIFIC</text>
+<g id="regions">
+<path class="region" data-id="north-america" fill="#345f79" d="M65 82 L125 48 205 55 252 93 231 135 198 151 176 210 139 232 108 193 74 164 52 119Z"/>
+<path class="region" data-id="south-america" fill="#397568" d="M205 245 L246 230 276 254 269 305 246 357 224 394 207 356 193 304Z"/>
+<path class="region" data-id="europe" fill="#806b46" d="M405 88 L449 72 492 88 507 118 480 142 439 137 411 119Z"/>
+<path class="region" data-id="north-africa" fill="#8b7040" d="M408 151 L489 146 516 179 499 232 448 244 411 211 390 178Z"/>
+<path class="region" data-id="sub-saharan-africa" fill="#59734c" d="M414 246 L489 239 510 277 487 350 454 384 427 344 404 290Z"/>
+<path class="region" data-id="middle-east" fill="#9a6044" d="M511 151 L569 144 602 169 583 207 540 215 507 184Z"/>
+<path class="region" data-id="asia" fill="#486d91" d="M518 75 L600 47 708 57 802 93 820 143 777 177 704 166 653 190 602 158 567 132 519 123Z"/>
+<path class="region" data-id="south-asia" fill="#6a668f" d="M592 190 L650 183 674 225 652 269 620 251 602 219Z"/>
+<path class="region" data-id="east-asia" fill="#477e83" d="M707 171 L785 166 812 199 788 229 733 222 696 199Z"/>
+<path class="region" data-id="oceania" fill="#6b7950" d="M739 292 L795 276 835 302 819 343 775 351 744 328Z"/>
+</g>
+<g class="maplabel"><text x="150" y="130">N. AMERICA</text><text x="234" y="300">S. AMERICA</text><text x="457" y="111">EUROPE</text><text x="453" y="193">N. AFRICA</text><text x="458" y="302">AFRICA</text><text x="553" y="184">M. EAST</text><text x="674" y="115">ASIA</text><text x="630" y="226">S. ASIA</text><text x="756" y="202">E. ASIA</text><text x="790" y="322">OCEANIA</text></g>
+</svg><div class="legend"><span><i class="dot" style="background:#345f79"></i>North America</span><span><i class="dot" style="background:#806b46"></i>Europe / North Africa</span><span><i class="dot" style="background:#486d91"></i>Asia</span><span><i class="dot" style="background:#59734c"></i>Africa</span></div>
+</section>
+<aside class="side">
+<section class="panel"><h2>REGION INTELLIGENCE</h2><div class="countrytitle" id="regionName">North America</div><p class="muted" id="regionDesc">A major economic and diplomatic power center.</p><div style="display:flex;justify-content:space-between;margin:12px 0"><span class="muted">Influence</span><b id="regionPower">High</b></div><div style="display:flex;justify-content:space-between"><span class="muted">Situation</span><b id="regionStatus">Stable</b></div><button class="wide" id="focus">Set as focus region</button></section>
+<section class="panel"><h2>GOVERNMENT ACTIONS</h2><div class="actions"><button data-action="economy">Invest in economy</button><button data-action="diplomacy">Diplomatic mission</button><button data-action="readiness">Improve readiness</button><button data-action="stability">Public programme</button></div><button class="wide" id="next">Advance to next turn →</button><p class="muted" style="font-size:11px;margin-bottom:0">Actions use treasury or influence. Effects are abstract game mechanics.</p></section>
+<section class="panel"><h2>WORLD NEWS</h2><div class="feed" id="feed"><p><time>TURN 01</time><br>Global tensions rise as leaders call for renewed dialogue.</p><p><time>TURN 01</time><br>Your administration begins its strategic review.</p></div></section>
+</aside>
+</main><footer>Fictional, high-level geopolitical strategy game. No real-world operational military guidance. Prototype build 0.1.0</footer><div class="toast" id="toast"></div>
+<script>
+const regions={
+'north-america':['North America','A major economic and diplomatic power center.','High','Stable'],
+'south-america':['South America','A region rich in resources and regional partnerships.','Medium','Watchful'],
+'europe':['Europe','A dense network of economies and diplomatic institutions.','High','Tense'],
+'north-africa':['North Africa','A strategic crossroads linking the Mediterranean and Africa.','Medium','Watchful'],
+'sub-saharan-africa':['Sub-Saharan Africa','A diverse region with growing economic potential.','Medium','Developing'],
+'middle-east':['Middle East','A vital crossroads with complex regional relationships.','High','Tense'],
+'asia':['Asia','A major center of global trade, technology and influence.','Very high','Competitive'],
+'south-asia':['South Asia','A populous region with expanding economic influence.','High','Watchful'],
+'east-asia':['East Asia','A major industrial and technological hub.','Very high','Tense'],
+'oceania':['Oceania','A maritime region with important trade connections.','Medium','Stable']
+};
+let state={turn:1,money:120,stability:78,readiness:55,influence:35,selected:'north-america',focus:'north-america'};
+const $=id=>document.getElementById(id);
+function render(){ $('turn').textContent=String(state.turn).padStart(2,'0');$('money').textContent=state.money;$('stability').textContent=state.stability+'%';$('readiness').textContent=state.readiness+'%';$('influence').textContent=state.influence;
+const r=regions[state.selected];$('regionName').textContent=r[0];$('regionDesc').textContent=r[1];$('regionPower').textContent=r[2];$('regionStatus').textContent=r[3];
+document.querySelectorAll('.region').forEach(p=>p.classList.toggle('selected',p.dataset.id===state.selected));}
+function log(msg){const p=document.createElement('p');p.innerHTML='<time>TURN '+String(state.turn).padStart(2,'0')+'</time><br>'+msg;$('feed').prepend(p);}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800);}
+document.querySelectorAll('.region').forEach(p=>p.addEventListener('click',()=>{state.selected=p.dataset.id;render();}));
+$('focus').onclick=()=>{state.focus=state.selected;toast(regions[state.focus][0]+' set as focus region');log('Strategic focus shifted to '+regions[state.focus][0]+'.');};
+document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{let a=b.dataset.action;if(a==='economy'){if(state.money<25)return toast('Not enough treasury');state.money-=25;state.stability=Math.min(100,state.stability+5);log('Economic investment improves domestic confidence.');}
+if(a==='diplomacy'){if(state.influence<10)return toast('Not enough influence');state.influence-=10;state.money+=8;log('A diplomatic mission opens new channels of cooperation.');}
+if(a==='readiness'){if(state.money<20)return toast('Not enough treasury');state.money-=20;state.readiness=Math.min(100,state.readiness+8);log('National emergency preparedness improves.');}
+if(a==='stability'){if(state.money<15)return toast('Not enough treasury');state.money-=15;state.stability=Math.min(100,state.stability+8);log('A public programme strengthens social resilience.');}render();});
+$('next').onclick=()=>{state.turn++;state.money+=18;state.influence+=3;state.stability=Math.max(0,state.stability-(state.turn%3===0?2:0));state.readiness=Math.max(0,state.readiness-(state.turn%4===0?1:0));log('A new turn begins. Treasury receives routine revenue and diplomatic influence grows.');render();toast('Turn '+state.turn+' started');};
+$('reset').onclick=()=>{state={turn:1,money:120,stability:78,readiness:55,influence:35,selected:'north-america',focus:'north-america'};$('feed').innerHTML='<p><time>TURN 01</time><br>Global tensions rise as leaders call for renewed dialogue.</p><p><time>TURN 01</time><br>Your administration begins its strategic review.</p>';render();toast('Scenario restarted');};
+render();
+</script></body></html>

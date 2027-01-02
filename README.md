@@ -26,3 +26,13 @@ Open `index.html` in a modern browser. The game has no build step, package insta
 Version 1.0 is a complete small playable browser campaign, not a finished large-scale commercial WW3 simulation. The world map is schematic and country systems are intentionally simplified. It does not include real-time multiplayer, live geopolitical data, a detailed country-by-country map, or a native Windows client.
 
 All conflict and readiness systems are abstract fictional game mechanics, not real-world military guidance.
+
+## Dynamic background music
+The game includes automatic theme switching and player volume/play controls. To enable audio, add your own music files that you have permission to use:
+
+- `assets/music/menu.mp3` — main menu
+- `assets/music/peace.mp3` — normal gameplay
+- `assets/music/tension.mp3` — high national readiness
+- `assets/music/crisis.mp3` — very low national stability
+
+Create the `assets/music/` folder and add the four MP3 files. The game does not bundle TNO recordings or other copyrighted soundtrack audio. Use original music or recordings licensed for your game. Browsers may require the player to press **Play** before audio starts.
